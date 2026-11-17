@@ -25,7 +25,3 @@ A beautiful room that does not function is a missed opportunity. I ask questions
 ## Things come up
 
 Every project reveals something. A wall that is not where it should be. A pipe that changes the plan. When that happens I call you, tell you what I found, and we figure out the next step together. I do not pretend problems are not there.
-
-## The rate is $60 per hour plus materials
-
-No hidden markup on materials. You pay what I pay. The hourly rate covers everything else.
