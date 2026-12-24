@@ -47,9 +47,11 @@ The deck boards are picture-framed, with a border running around the outside so 
 
 ## The Dome
 
-The dome is a kit, more than a hundred clear panels that bolt to each other. There's no frame. The panels are the structure, and each ring has to close before the next one starts. This is where a level deck pays you back.
+The dome is a kit called a Hypedome, engineered in Poland. It's more than a hundred clear panels that bolt to each other. There's no frame holding it up. The panels are the structure, and each ring has to close before the next one starts. This is where a level deck pays you back.
 
-The deck was a one-person job. The dome took two, so the homeowner jumped in. We were still bolting panels together close to midnight.
+The deck was a one-person job. The dome took two, so the homeowner jumped in. The manual says two people can put it together in six hours. We started around 4:30 in the afternoon, called it quits around 3:30 in the morning, and finished the rest the next day.
+
+It might take six hours the second time you build one. I'll never know.
 
 ![Dome panels going up at night with the protective film still on](/images/projects/Deck-Dome/dome-7.jpeg)
 
@@ -83,5 +85,5 @@ It's not a cabin yet. Heck, let's just call it a DOMEcile.
 - Joists set crown up, high spots planed level
 - Extra blocking under the border boards
 - Track-sawn edges rounded over, fascia trimmed flush with a router
-- Clear polycarbonate dome kit, assembled on site with the homeowner
+- Clear polycarbonate Hypedome kit, assembled on site with the homeowner
 - Key tools: track saw, circular saw, planer, router
