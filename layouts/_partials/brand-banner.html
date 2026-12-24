@@ -1,0 +1,32 @@
+{{- /* Pelican banner, shared by the home page and the main site pages.
+       Wide screens: the pelican beside the title on solid teal. Phones: the painting behind the title. */ -}}
+<style>
+  .brand { padding: 2rem 1rem; }
+  .brand img { display: none; }
+  .brand-title { font-size: 2.25rem; margin: 1.5rem 0 0; }
+  .brand-text { font-size: 1rem; margin: 1rem 0; }
+  @media (min-width: 60em) {
+    .brand-banner { background-image: none !important; background-color: #14343d; }
+    .brand-shade { background: none; }
+    .brand { display: flex; justify-content: center; align-items: center; gap: 3rem; padding: 0 2rem; margin-top: -1rem; }
+    .brand img { display: block; width: 19rem; height: auto; align-self: flex-end; }
+    .brand-title { font-size: 4.5rem; margin: 0; }
+    .brand-text { font-size: 1.5rem; margin: .5rem 0 0; max-width: 34rem; text-wrap: balance; }
+    .brand-small { max-width: 48rem; margin: -1.75rem auto 0; padding: 0 1rem; justify-content: flex-start; gap: 2.5rem; }
+    .brand-small img { width: 14rem; }
+    .brand-small .brand-title { font-size: 3.5rem; }
+    .brand-small .brand-text { font-size: 1.125rem; margin: .25rem 0 1rem; }
+  }
+</style>
+<header class="cover bg-top brand-banner" style="background-image: url('{{ "/images/hero.jpg" | relURL }}');">
+  <div class="bg-black-60 brand-shade">
+    {{ partials.Include "site-navigation.html" . }}
+    <div class="brand{{ if not .IsHome }} brand-small{{ end }}">
+      <img src="{{ "/images/pelican.webp" | relURL }}" alt="" width="605" height="445">
+      <div>
+        <h1 class="brand-title fw2 white-90 lh-title">{{ .Title | compare.Default .Site.Title }}</h1>
+        {{ with .Params.description }}<p class="brand-text fw1 white-80 lh-copy">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+  </div>
+</header>

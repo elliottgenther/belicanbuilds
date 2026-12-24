@@ -1,5 +1,5 @@
 {{ define "header" }}
-  {{ partials.Include "page-header.html" . }}
+  {{ if eq .Section "projects" }}{{ partials.Include "page-header.html" . }}{{ else }}{{ partials.Include "brand-banner.html" . }}{{ end }}
 {{ end }}
 
 {{ define "main" }}
@@ -14,16 +14,12 @@
   {{- end -}}
 
   <article class="{{ $post_class }} flex-l {{ if $needs_aside }}mw8{{ else }}mw7{{ end }} center ph3 flex-wrap justify-between">
+    {{ if eq .Section "projects" }}
     <header class="mt4 w-100">
       <aside class="instapaper_ignoref b helvetica tracked ttu">
 {{ if .Params.tagline }}{{ .Params.tagline }}{{ else }}{{ .CurrentSection.Title }}{{ end }}
       </aside>
       {{- partials.IncludeCached "social/share.html" . . -}}
- {{ if ne .Section "projects" }}
-      <h1 class="f1 athelas mt3 mb1">
-        {{- .Title -}}
-      </h1>
-      {{ end }}
       {{ with .Params.author | compare.Default .Site.Params.author }}
       <p class="tracked">
         {{- if compare.Eq $page.Language "de" "en" "es" "fr" "it" "no" "pt" -}}
@@ -66,6 +62,9 @@
         <span class="f6 mv4 dib tracked"> - {{ lang.Translate "wordCount" .WordCount }} </span>
       {{ end }}
     </header>
+    {{ else }}
+    <div class="mt4 w-100"></div>
+    {{ end }}
 
     {{ if eq .Section "projects" }}
       <div class="nested-copy-line-height lh-copy {{ $.Param "post_content_classes"  | compare.Default "serif"}} f4 nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }} {{ compare.Conditional (compare.Eq $.Site.Language.Direction "rtl") "pl4-l" "pr4-l" }} {{ if $needs_aside }}w-two-thirds-l{{ else }}w-100-l{{ end }}">
