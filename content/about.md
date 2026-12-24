@@ -4,7 +4,7 @@ description: "The story behind Belican Builds."
 featured_image: "/images/hero.jpg"
 images: ["/images/Elliott-Dome.jpg"]
 ---
-![Elliott Genther](/images/elliott-beach.jpeg)
+![Elliott Genther](/images/Elliott-Dome.jpg)
 
 I've called Charleston home since 2001, when I moved here from St. Louis to attend the College of Charleston. Over the years I built a career managing teams at Apple, where I spent twelve years learning everything I could about leading people, delivering great customer experiences, and facing hard conversations head on. I went on to work as a project manager and requirements analyst at Booz Allen Hamilton, serving as a liaison between the Department of Veterans Affairs and teams of software developers. All the while I've spent the better part of two decades playing mandolin in a local bluegrass band called Green Levels, which has grown into a thriving small business playing weddings, corporate events, and private parties throughout the region.
 
