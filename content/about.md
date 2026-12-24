@@ -2,6 +2,7 @@
 title: "About"
 description: "The story behind Belican Builds."
 featured_image: "/images/hero.jpg"
+images: ["/images/Elliott-Dome.jpg"]
 ---
 ![Elliott Genther](/images/elliott-beach.jpeg)
 
