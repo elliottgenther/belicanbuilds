@@ -1,0 +1,15 @@
+{{- /* Picks the picture shown when a page is shared (texts, Facebook, etc.).
+       Uses "images" from the page if set. Otherwise project pages use their featured_image. */ -}}
+{{- $imgs := slice -}}
+{{- $paths := slice -}}
+{{- with .Params.images -}}
+  {{- $paths = cond (reflect.IsSlice .) . (slice .) -}}
+{{- else -}}
+  {{- if and .IsPage (eq .Section "projects") -}}
+    {{- with .Params.featured_image -}}{{- $paths = slice . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $paths -}}
+  {{- $imgs = $imgs | append (dict "Image" "" "RelPermalink" (. | relURL) "Permalink" (. | absURL)) -}}
+{{- end -}}
+{{- return $imgs -}}
