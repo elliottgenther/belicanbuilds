@@ -1,0 +1,21 @@
+{{- /* Project photo cards, shared by the home page and the Projects page.
+       Call with a list of pages. All photos are cropped to the same 4:3 shape. */ -}}
+<style>
+  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .project-card { display: block; color: #222; text-decoration: none; }
+  .project-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .25rem; background: #ddd; transition: opacity .15s; }
+  .project-card:hover img, .project-card:focus img { opacity: .85; }
+  .project-card strong { display: block; margin-top: .75rem; font-size: 1.25rem; font-weight: 500; }
+  .project-card span { display: block; margin-top: .2rem; color: #555; }
+  @media (max-width: 60em) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 34em) { .project-grid { grid-template-columns: 1fr; } }
+</style>
+<div class="project-grid">
+  {{ range $i, $p := . }}
+    <a class="project-card" href="{{ $p.RelPermalink }}">
+      {{ with $p.Params.featured_image }}<img src="{{ . | relURL }}" alt="{{ $p.Title }}"{{ if ge $i 3 }} loading="lazy"{{ end }}>{{ end }}
+      <strong>{{ $p.Title }}</strong>
+      {{ with $p.Params.tagline }}<span>{{ . }}</span>{{ end }}
+    </a>
+  {{ end }}
+</div>
