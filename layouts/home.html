@@ -1,0 +1,42 @@
+{{ define "main" }}
+  {{- $projects := (where site.RegularPages "Section" "projects").ByDate.Reverse -}}
+  <style>
+    @media (min-width: 60em) {
+      .is-home header.cover .tc-l { padding-top: .5rem; padding-bottom: 1.75rem; }
+      .is-home header.cover h1 { font-size: 4rem; margin-top: 1rem; }
+      .is-home header.cover h2 { margin-bottom: 0; }
+    }
+    .home-work { max-width: 76rem; margin: 0 auto; padding: 2.25rem 1.25rem 0; }
+    .home-work h2 { font-weight: 300; font-size: 2rem; margin: 0 0 1.5rem; text-align: center; color: #333; }
+    .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .home-card { display: block; color: #222; text-decoration: none; }
+    .home-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .25rem; background: #ddd; transition: opacity .15s; }
+    .home-card:hover img, .home-card:focus img { opacity: .85; }
+    .home-card strong { display: block; margin-top: .75rem; font-size: 1.25rem; font-weight: 500; }
+    .home-card span { display: block; margin-top: .2rem; color: #555; }
+    .home-button { display: inline-block; padding: .8rem 1.6rem; background: #111; color: #fff; text-decoration: none; border-radius: .25rem; }
+    .home-button:hover, .home-button:focus { background: #444; }
+    .home-center { text-align: center; margin: 2.5rem 0 0; }
+    @media (max-width: 60em) { .home-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 34em) { .home-grid { grid-template-columns: 1fr; } .home-work { padding-top: 1.75rem; } }
+  </style>
+
+  <section class="home-work" aria-labelledby="recent-work">
+    <h2 id="recent-work">Recent Work</h2>
+    <div class="home-grid">
+      {{ range $i, $p := first 6 $projects }}
+        <a class="home-card" href="{{ $p.RelPermalink }}">
+          {{ with $p.Params.featured_image }}<img src="{{ . | relURL }}" alt="{{ $p.Title }}"{{ if ge $i 3 }} loading="lazy"{{ end }}>{{ end }}
+          <strong>{{ $p.Title }}</strong>
+          {{ with $p.Params.tagline }}<span>{{ . }}</span>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+    <p class="home-center"><a class="home-button" href="{{ "/projects/" | relURL }}">See all {{ len $projects }} projects</a></p>
+  </section>
+
+  <article class="cf ph3 ph5-l pt5 f4 tc-l center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
+    {{ .Content }}
+    <p class="home-center"><a class="home-button" href="{{ "/contact/" | relURL }}" style="color:#fff">Tell me about your project</a></p>
+  </article>
+{{ end }}
