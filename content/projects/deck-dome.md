@@ -47,7 +47,7 @@ The deck boards are picture-framed, with a border running around the outside so 
 
 ## The Dome
 
-The dome is a kit called a Hypedome, engineered in Poland. It's more than a hundred clear panels that bolt to each other. There's no frame holding it up. The panels are the structure, and each ring has to close before the next one starts. This is where a level deck pays you back.
+The dome is a kit called a [Hypedome](https://hypedome.com), engineered in Poland. It's more than a hundred clear panels that bolt to each other. There's no frame holding it up. The panels are the structure, and each ring has to close before the next one starts. This is where a level deck pays you back.
 
 The deck was a one-person job. The dome took two, so the homeowner jumped in. The manual says two people can put it together in six hours. We started around 4:30 in the afternoon, called it quits around 3:30 in the morning, and finished the rest the next day.
 
