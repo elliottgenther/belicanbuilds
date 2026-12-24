@@ -5,6 +5,7 @@ title: "Deck Dome"
 tagline: "Dome Away From Home"
 description: "A 13-foot floating deck on a Tennessee hillside, built level so a clear garden dome could sit on top of it."
 featured_image: "/images/projects/Deck-Dome/dome-14.jpeg"
+images: ["/images/projects/Deck-Dome/dome-14.jpeg"]
 ---
 
 A friend in Sevierville, Tennessee had a clear dome on the way and a sloping side yard to put it in. A dome wants a flat floor. The hill had other plans.
