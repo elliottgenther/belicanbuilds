@@ -10,7 +10,7 @@ images: ["/images/projects/Deck-Dome/dome-14.jpeg"]
 
 A friend in Sevierville, Tennessee had a clear dome on the way and a sloping side yard to put it in. A dome wants a flat floor. The hill had other plans.
 
-When I started this company, I asked myself where I wanted it to go. I'm still figuring that out, but if one day you stumble back to this website to find a few cozy mountain cabins in the mix, just know that my hands probably hurt and that I'm doing quite well, thank you for asking. This isn't a house in the mountains, but it's a step in that direction.
+When I started this company, I asked myself where I wanted it to go. I'm still figuring that out, but if one day you stumble back to this website to find a few cozy mountain cabins in the mix, just know that my hands probably hurt and that I'm doing quite well, thank you for asking. This isn't a house in the mountains, but it's a step in that direction. And while my hands do hurt and I'm doing quite well currently, they could hurt more and I could be doing quite weller.
 
 ## The Pack List
 
