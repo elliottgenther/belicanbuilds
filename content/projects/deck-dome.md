@@ -34,7 +34,7 @@ This is a floating deck. No posts in the ground, just a pressure-treated frame r
 
 ![Outer frame set on concrete deck blocks](/images/projects/Deck-Dome/dome-3.jpeg)
 
-It gets dark early in December. I worked well into the evening on the second night. Not because I was behind schedule (I was a little), but because it was as nice a night as I can remember, and something about hanging joists with my headlamp on under a bright moon and a cool wind and...just yes. Thanks for laying me off, guys.
+It gets dark early in December. I worked well into the evening on the second night. Not because I was behind schedule (I was a little), but because it was as nice a night as I can remember, and something about hanging joists with my headlamp on under a bright moon and a cool wind and...just yes. Advance to the mountains. You may pass Go and collect $200.
 
 Most long boards have a slight bow to them, called a crown. You set joists crown side up so the weight on the deck works to flatten them out. That leaves a few high spots, so I took those down with the planer before any decking went on.
 
