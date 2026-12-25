@@ -10,11 +10,11 @@ images: ["/images/projects/Deck-Dome/dome-14.jpeg"]
 
 A friend in Sevierville, Tennessee had a clear dome on the way and a sloping side yard to put it in. A dome wants a flat floor. The hill had other plans.
 
-When I started this company, I asked myself where I wanted it to go. The answer was cabins in the mountains. If I was building those in the not too distant future, I'd be happy. This isn't a house in the mountains, but it's a step in that direction.
+When I started this company, I asked myself where I wanted it to go. I'm still figuring that out, but if one day you stumble back to this website to find a few cozy mountain cabins in the mix, just know that my hands probably hurt and that I'm doing quite well, thank you for asking. This isn't a house in the mountains, but it's a step in that direction.
 
 ## The Pack List
 
-My shop is on the coast and this job was in the mountains, so the planning had to happen before I left. I worked through the build step by step, and the pack list came out of that. Every cut has a tool, and any tool you forget is a long way off.
+The build was taking place about 6 hours away, so proper planning had to happen before I left. Everything I needed to complete the project efficiently needed to fit in the back of my Subaru Crosstrek.
 
 The track saw came for the picture frame, where the cuts need to be clean and straight. The router rounded over those fresh edges and trimmed the fascia boards flush. The planer was for the joists, and the circular saw came along too.
 
@@ -34,7 +34,7 @@ This is a floating deck. No posts in the ground, just a pressure-treated frame r
 
 ![Outer frame set on concrete deck blocks](/images/projects/Deck-Dome/dome-3.jpeg)
 
-It gets dark early in December. The joists went in anyway.
+It gets dark early in December. I worked well into the evening on the second night. Not because I was behind schedule (I was a little), but because it was as nice a night as I can remember, and something about hanging joists with my headlamp on under a bright moon and a cool wind and...just yes. Thanks for laying me off, guys.
 
 Most long boards have a slight bow to them, called a crown. You set joists crown side up so the weight on the deck works to flatten them out. That leaves a few high spots, so I took those down with the planer before any decking went on.
 
@@ -56,7 +56,7 @@ It might take six hours the second time you build one. I'll never know.
 
 ![Dome panels going up at night with the protective film still on](/images/projects/Deck-Dome/dome-7.jpeg)
 
-The moon came out to check on us.
+I reckon God made an appearance.
 
 ![Moon behind the clouds over the job site](/images/projects/Deck-Dome/dome-8.jpeg)
 
@@ -74,7 +74,7 @@ From the inside, the walls mostly disappear. You get the trees, the ridge, and w
 
 ![Looking up through the panels](/images/projects/Deck-Dome/dome-12.jpeg)
 
-It's not a cabin yet. Heck, let's just call it a DOMEcile.
+While it's not quite a cabin, it is technically a Domecile...
 
 ![Me, taking a seat on the finished deck](/images/projects/Deck-Dome/dome-13.jpeg)
 
