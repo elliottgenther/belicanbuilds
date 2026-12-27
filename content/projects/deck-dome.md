@@ -2,7 +2,7 @@
 date: 2026-12-23
 draft: false
 title: "Deck Dome"
-tagline: "Dome Away From Home"
+tagline: "Home, Sweet Dome"
 description: "A 13-foot floating deck on a Tennessee hillside, built level so a clear garden dome could sit on top of it."
 featured_image: "/images/projects/Deck-Dome/dome-14.jpeg"
 images: ["/images/projects/Deck-Dome/dome-14.jpeg"]
