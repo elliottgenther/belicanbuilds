@@ -18,6 +18,15 @@ I am not trying to sell you anything. If something does not make sense for your 
 
 Before anything starts, you know what it costs and why. If something changes mid-project, we talk about it before I proceed. No surprises on the invoice.
 
+## Paying is simple
+
+I send your invoice by email. You can pay online through a secure link, or hand me a check or cash. Whichever way works best for you.
+
+- **Credit or debit card:** Visa, Mastercard, American Express, or Discover
+- **Bank transfer (ACH):** straight from your bank account
+- **Apple Pay**
+- **Check or cash**
+
 ## I work around how you actually live
 
 A beautiful room that does not function is a missed opportunity. I ask questions before I pick up a tool, because you know your home better than I do. The best results come from that conversation, not from me showing up with a plan already made.
