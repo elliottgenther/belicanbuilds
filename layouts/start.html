@@ -1,7 +1,7 @@
 {{ define "header" }}{{ partials.Include "brand-banner.html" . }}{{ end }}
 
 {{ define "main" }}
-{{- $live := and .Params.form_action (not .Params.practice) -}}
+{{- $live := and .Params.form_action .Params.turnstile_sitekey (not .Params.practice) -}}
 <style>
   .sp { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 0; color: #333; line-height: 1.5; }
   .sp h2 { font-weight: 300; font-size: 1.75rem; margin: 0 0 .5rem; outline: none; }
@@ -44,7 +44,7 @@
   {{ if not $live }}<p class="practice"><strong>Practice page.</strong> Nothing you enter is sent or saved.</p>{{ end }}
   <noscript><p>This form needs JavaScript. You can call me at <a href="tel:8435132528">843-513-2528</a> or use the <a href="{{ "/contact/" | relURL }}">contact page</a> instead.</p></noscript>
 
-  <form id="sp-form" hidden novalidate data-action="{{ if $live }}{{ .Params.form_action }}{{ end }}">
+  <form id="sp-form" hidden novalidate data-action="{{ if $live }}{{ .Params.form_action }}{{ end }}" data-sitekey="{{ if $live }}{{ .Params.turnstile_sitekey }}{{ end }}">
     <p class="prog" id="sp-prog" aria-live="polite"></p>
 
     <fieldset class="step">
@@ -72,8 +72,8 @@
           <label><input type="radio" name="project_type" value="{{ . }}"> {{ . }}</label>
           {{- end }}
         </div><p class="err" id="sp-type-e" aria-live="polite"></p></fieldset>
-      <div class="f" data-q hidden><label for="sp-q1"></label><input type="text" id="sp-q1"></div>
-      <div class="f" data-q hidden><label for="sp-q2"></label><input type="text" id="sp-q2"></div>
+      <div class="f" data-q hidden><label for="sp-q1"></label><input type="text" id="sp-q1" name="q1"></div>
+      <div class="f" data-q hidden><label for="sp-q2"></label><input type="text" id="sp-q2" name="q2"></div>
       <div class="f"><label for="sp-desc">Describe it in your own words <span class="opt">(optional)</span></label>
         <textarea id="sp-desc" name="description" rows="5"></textarea></div>
     </fieldset>
@@ -102,6 +102,7 @@
     </fieldset>
 
     <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+    <div id="sp-human" class="f" hidden></div>
     <p class="err" id="sp-send-e" aria-live="assertive"></p>
     <div class="nav"><button type="button" class="quiet" id="sp-back">Back</button><button type="submit" id="sp-next">Next</button></div>
   </form>
@@ -115,6 +116,7 @@
   </div>
 </section>
 
+{{ if $live }}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>{{ end }}
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -134,6 +136,7 @@
     $('sp-back').style.visibility = n ? 'visible' : 'hidden';
     $('sp-next').textContent = n === steps.length - 1 ? 'Send to Elliott' : 'Next';
     $('sp-send-e').textContent = '';
+    human();
     if (focus) { form.scrollIntoView(); steps[n].querySelector('h2').focus({ preventScroll: true }); }
   }
   function fail(errId, msg, field) {
@@ -197,20 +200,49 @@
     $('sp-thanks').textContent = 'Thanks, ' + $('sp-name').value.trim().split(/\s+/)[0] + ". I've got it.";
     $('sp-done').scrollIntoView(); $('sp-thanks').focus({ preventScroll: true });
   }
+  // Spam check, drawn on the last step.
+  var widget = null;
+  function human(tries) {
+    var key = form.dataset.sitekey, last = n === steps.length - 1;
+    $('sp-human').hidden = !key || !last;
+    if (!key || !last || widget !== null) return;
+    if (!window.turnstile) { if ((tries || 0) < 40) setTimeout(function () { human((tries || 0) + 1); }, 250); return; }
+    widget = window.turnstile.render('#sp-human', { sitekey: key });
+  }
+  // Redraw a photo at a sensible size. This also drops hidden data such as GPS location.
+  function shrink(f) {
+    return new Promise(function (ok) {
+      var im = new Image(), u = URL.createObjectURL(f);
+      var keep = function () { URL.revokeObjectURL(u); ok(f); };
+      im.onerror = keep;
+      im.onload = function () {
+        try {
+          var k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+          c.toBlob(function (b) { if (!b) return keep(); URL.revokeObjectURL(u); c.width = c.height = 0; ok(b); }, 'image/jpeg', 0.8);
+        } catch (e) { keep(); }
+      };
+      im.src = u;
+    });
+  }
   function send() {
     var url = form.dataset.action;
     if (!url) { done(); return; }
     var d = new FormData(form);
-    if ($('sp-when').value !== 'By a set date') d.delete('deadline');
-    ['sp-q1', 'sp-q2'].forEach(function (id, i) { if ($(id).value.trim()) d.append(Q[type()][i], $(id).value.trim()); });
-    files.forEach(function (f) { d.append('photos', f, f.name); });
+    if (!d.get('cf-turnstile-response')) { $('sp-send-e').textContent = 'Wait for the spam check to finish, then press Send again. If it never does, call me at 843-513-2528.'; return; }
     sending = true; $('sp-next').textContent = 'Sending...'; $('sp-send-e').textContent = '';
-    fetch(url, { method: 'POST', body: d, headers: { Accept: 'application/json' } }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      done();
-    }).catch(function () {
+    // One at a time, so a phone doesn't run out of memory.
+    files.reduce(function (p, f, i) {
+      return p.then(function () { return shrink(f); }).then(function (b) { d.append('photos', b, 'photo-' + (i + 1)); });
+    }, Promise.resolve()).then(function () {
+      return fetch(url, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw { said: j.error }; });
+    }).then(done).catch(function (e) {
       $('sp-next').textContent = 'Try again';
-      $('sp-send-e').textContent = "That didn't go through. Your answers are still here, so try again, or call me at 843-513-2528.";
+      $('sp-send-e').textContent = (e && e.said ? e.said : "That didn't go through.") + ' Your answers are still here, so try again, or call me at 843-513-2528.';
+      if (widget !== null) window.turnstile.reset(widget);
     }).finally(function () { sending = false; });
   }
   form.addEventListener('submit', function (e) {
