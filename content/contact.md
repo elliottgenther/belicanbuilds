@@ -10,7 +10,9 @@ I work in Charleston and the surrounding area. If you have a project in mind, re
 
 **Email:** [elliott@belicanbuilds.com](mailto:elliott@belicanbuilds.com)
 
-Or fill out the form below and I'll get back to you.
+**Have a project in mind?** [Start a project](/start-a-project/) and add photos, sizes and timing.
+
+For a quick question, fill out the form below and I'll get back to you.
 
 <form action="https://formspree.io/f/xeedogvp" method="POST" style="margin-top: 2rem;">
   <div style="margin-bottom: 1.5rem;">
