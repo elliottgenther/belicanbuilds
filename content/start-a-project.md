@@ -9,7 +9,4 @@ form_action: "/api/start-project"
 turnstile_sitekey: "0x4AAAAAAHIflIdh2iyOj-ge"
 # While this is true, or the site key is empty, the page sends nothing.
 practice: false
-# Remove when the page goes live, so search engines can find it.
-sitemap:
-  disable: true
 ---
