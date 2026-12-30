@@ -34,3 +34,7 @@ A beautiful room that does not function is a missed opportunity. I ask questions
 ## Things come up
 
 Every project reveals something. A wall that is not where it should be. A pipe that changes the plan. When that happens I call you, tell you what I found, and we figure out the next step together. I do not pretend problems are not there.
+
+## I am insured
+
+I carry general liability insurance. If my work ever causes damage in your home, there is a policy behind me, not just my word. Ask and I will send you proof of coverage before we start.
