@@ -5,6 +5,9 @@
   .brand img { display: none; }
   .brand-title { font-size: 2.25rem; margin: 1.5rem 0 0; }
   .brand-text { font-size: 1rem; margin: 1rem 0; }
+  .brand-button { display: inline-block; margin-top: .5rem; padding: .8rem 1.6rem; background: #fff; color: #14343d; font-weight: bold; text-decoration: none; border-radius: .25rem; }
+  .brand-button:hover, .brand-button:focus { background: #dbe7ea; }
+  .brand-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   @media (min-width: 60em) {
     .brand-banner { background-image: none !important; background-color: #14343d; }
     .brand-shade { background: none; }
@@ -12,6 +15,7 @@
     .brand img { display: block; width: 19rem; height: auto; align-self: flex-end; }
     .brand-title { font-size: 4.5rem; margin: 0; }
     .brand-text { font-size: 1.5rem; margin: .5rem 0 0; max-width: 34rem; text-wrap: balance; }
+    .brand-button { margin: 1.25rem 0 1.5rem; font-size: 1.125rem; }
     .brand-small { max-width: 48rem; margin: -1.75rem auto 0; padding: 0 1rem; justify-content: flex-start; gap: 2.5rem; }
     .brand-small img { width: 14rem; }
     .brand-small .brand-title { font-size: 3.5rem; }
@@ -26,6 +30,7 @@
       <div>
         <h1 class="brand-title fw2 white-90 lh-title">{{ .Title | compare.Default .Site.Title }}</h1>
         {{ with .Params.description }}<p class="brand-text fw1 white-80 lh-copy">{{ . }}</p>{{ end }}
+        {{ if .IsHome }}<a class="brand-button" href="{{ "/start-a-project/" | relURL }}">Start a project</a>{{ end }}
       </div>
     </div>
   </div>

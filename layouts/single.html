@@ -108,4 +108,10 @@
       {{- end -}}
     {{ end }}
   </article>
+  {{ if eq .Section "projects" }}
+  <aside class="tc ph3 mt5 mid-gray">
+    <p class="f4 lh-copy mt0 mb3">Have something like this in mind?</p>
+    <a class="dib white no-underline br2" style="background:#14343d; padding:.8rem 1.6rem" href="{{ "/start-a-project/" | relURL }}">Start a project</a>
+  </aside>
+  {{ end }}
 {{ end }}
