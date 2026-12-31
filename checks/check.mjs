@@ -61,6 +61,7 @@ for (const reply of [200, 403, 500, 'offline']) { const c = await open({ viewpor
   await p.goto(base + '/contact/');
   if (!(await p.getAttribute('#contact-form', 'action')).startsWith('https://formspree.io/f/')) bad('contact', 'form address changed');
   await p.evaluate(u => { document.getElementById('contact-form').action = u; }, base + '/never-sent'); // the real address is never used
+  if (await p.evaluate(() => { const g = document.getElementById('gotcha'); return g.value !== '' || g.getBoundingClientRect().right > 0 || g.tabIndex !== -1; })) bad('contact', 'spam trap can be reached');
   await p.click('#contact-form [type=submit]'); if (await p.locator('.bb-errors li').count() !== 3 || await p.evaluate(() => document.activeElement.id) !== 'form-errors') bad('contact', 'error list missing');
   await p.fill('#name', 'Test'); await p.fill('#email', 'nope'); await p.fill('#message', 'Test'); await p.click('#contact-form [type=submit]'); if (await p.locator('.bb-errors li').count() !== 1) bad('contact', 'bad email accepted');
   await p.fill('#email', 'test@example.com'); await p.evaluate(() => { const f = document.getElementById('contact-form'); f.requestSubmit(); f.requestSubmit(); }); await p.waitForTimeout(500);

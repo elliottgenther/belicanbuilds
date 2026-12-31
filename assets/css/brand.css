@@ -241,6 +241,7 @@ main:focus { outline: none; }
 .bb-form [aria-invalid] { border: 2px solid #9b2c1f; }
 .bb-err { margin: .4rem 0 0; color: #9b2c1f; font-weight: 500; }
 .bb-err:empty { display: none; }
+.bb-form > .bb-trap { position: absolute; left: -9999px; margin: 0; }
 .bb-status { font-weight: 500; }
 .bb-sent { align-self: start; padding-top: 1.5rem; border-top: 3px solid var(--denim); }
 .bb-sent h2:focus { outline: none; }

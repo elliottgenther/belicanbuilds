@@ -10,6 +10,8 @@
     <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-e"><p class="bb-err" id="email-e"></p></div>
     <div><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
     <div><label for="message">Tell me about your project</label><textarea id="message" name="message" rows="6" required aria-describedby="message-e"></textarea><p class="bb-err" id="message-e"></p></div>
+    {{- /* Spam trap: people never see this. Formspree drops messages where it is filled in. */}}
+    <div class="bb-trap" aria-hidden="true"><label for="gotcha">Leave this empty</label><input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
     <button class="bb-button" type="submit">Send</button>
     <p class="bb-status" id="form-status" role="status"></p>
   </form>
