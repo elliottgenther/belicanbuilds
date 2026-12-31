@@ -1,22 +1,10 @@
-{{ define "header" }}{{ partials.Include "brand-banner.html" . }}{{ end }}
-
+{{ define "header" }}{{ partial "brand-banner.html" . }}{{ end }}
 {{ define "main" }}
   {{- $projects := (where site.RegularPages "Section" "projects").ByDate.Reverse -}}
-  <style>
-    .home-work { max-width: 76rem; margin: 0 auto; padding: 2.25rem 1.25rem 0; }
-    .home-work h2 { font-size: 2.25rem; margin: 0 0 1.5rem; text-align: center; }
-    .home-center { text-align: center; margin: 2.5rem 0 0; }
-    @media (max-width: 34em) { .home-work { padding-top: 1.75rem; } }
-  </style>
-
-  <section class="home-work" aria-labelledby="recent-work">
-    <h2 id="recent-work">Recent Work</h2>
+  <section class="bb-wrap" aria-labelledby="recent-work">
+    <div class="bb-section-h"><h2 id="recent-work">Recent Work</h2><a href="{{ "/projects/" | relURL }}">See all {{ len $projects }} projects</a></div>
     {{ partial "project-cards.html" (first 6 $projects) }}
-    <p class="home-center"><a class="bb-button" href="{{ "/projects/" | relURL }}">See all {{ len $projects }} projects</a></p>
   </section>
-
-  <article class="cf ph3 ph5-l pt5 f4 tc-l center measure-wide lh-copy nested-links {{ $.Param "text_color" | compare.Default "mid-gray" }}">
-    {{ .Content }}
-    <p class="home-center"><a class="bb-button" href="{{ "/start-a-project/" | relURL }}">Start a project</a></p>
-  </article>
+  <section class="bb-wrap bb-about-us bb-prose" aria-label="About Belican Builds">{{ .Content }}</section>
+  {{ partial "closing.html" "Have a project in mind? Tell me about the space, and add photos if you have them." }}
 {{ end }}

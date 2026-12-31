@@ -13,8 +13,13 @@ params:
   mainSections:
   - post
 
+# No category or tag pages: nothing uses them, and they were empty.
+disableKinds: [taxonomy, term]
+
 markup:
   goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
     renderer:
       unsafe: true
 

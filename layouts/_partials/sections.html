@@ -1,0 +1,18 @@
+{{- /* Splits a page at its "## " headings: heading on the left, story on the right.
+       numbered: projects count their steps. The "Details" list becomes a spec sheet. */ -}}
+{{- $n := 0 -}}
+{{- range $i, $part := split .content "<h2" -}}
+  {{- if eq $i 0 -}}
+    {{- with trim $part "\n " }}<div class="bb-intro bb-prose">{{ . | safeHTML }}</div>{{ end -}}
+  {{- else -}}
+    {{- $bits := split $part "</h2>" -}}
+    {{- $head := index $bits 0 -}}
+    {{- $name := index (split $head ">") 1 | plainify -}}
+    {{- $spec := eq $name "Details" -}}
+    {{- if and $.numbered (not $spec) }}{{ $n = add $n 1 }}{{ end }}
+<section class="bb-entry entry-{{ urlize $name }}">
+  <div class="bb-entry-h">{{ if and $.numbered (not $spec) }}<span class="bb-num" aria-hidden="true">{{ $n }}</span>{{ end }}{{ printf "<h2%s</h2>" $head | safeHTML }}</div>
+  <div class="bb-entry-b bb-prose">{{ index $bits 1 | safeHTML }}</div>
+</section>
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,5 @@
+{{ define "header" }}{{ partial "brand-banner.html" . }}{{ end }}
+{{ define "main" }}
+  <article class="bb-wrap bb-catalog bb-prose">{{ .Content }}</article>
+  {{ partial "closing.html" .Params.closing }}
+{{ end }}

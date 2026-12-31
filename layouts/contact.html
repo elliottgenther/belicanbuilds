@@ -1,0 +1,48 @@
+{{ define "header" }}{{ partial "brand-banner.html" . }}{{ end }}
+{{ define "main" }}
+<div class="bb-wrap bb-contact">
+  <div class="bb-prose">{{ .Content }}</div>
+  <form class="bb-form" id="contact-form" action="{{ .Params.form_action }}" method="POST" aria-labelledby="form-title">
+    <h2 id="form-title">A quick question</h2>
+    <p>For a quick question, fill out the form below and I'll get back to you.</p>
+    <div class="bb-errors" id="form-errors" role="alert" tabindex="-1" hidden></div>
+    <div><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-e"><p class="bb-err" id="name-e"></p></div>
+    <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-e"><p class="bb-err" id="email-e"></p></div>
+    <div><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+    <div><label for="message">Tell me about your project</label><textarea id="message" name="message" rows="6" required aria-describedby="message-e"></textarea><p class="bb-err" id="message-e"></p></div>
+    <button class="bb-button" type="submit">Send</button>
+    <p id="form-status" role="status"></p>
+  </form>
+</div>
+<script>
+(function () {
+  // Friendlier errors and no double sends. Without this script the browser's own checks still work.
+  var form = document.getElementById('contact-form'), box = document.getElementById('form-errors'), status = document.getElementById('form-status'), send = form.querySelector('button');
+  var say = { name: 'Add your name.', email: 'Add an email address I can reply to.', message: 'Tell me a little about the project.' };
+  form.noValidate = true;
+  function check(id) {
+    var f = document.getElementById(id), ok = f.checkValidity() && f.value.trim() !== '';
+    var text = ok ? '' : (id === 'email' && f.value.trim() ? 'Check the email address. It looks incomplete.' : say[id]);
+    document.getElementById(id + '-e').textContent = text;
+    if (ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true');
+    return text;
+  }
+  Object.keys(say).forEach(function (id) { document.getElementById(id).addEventListener('input', function () { if (this.hasAttribute('aria-invalid')) check(id); }); });
+  form.addEventListener('submit', function (e) {
+    if (send.disabled) { e.preventDefault(); return; }
+    var bad = Object.keys(say).map(function (id) { return [id, check(id)]; }).filter(function (x) { return x[1]; });
+    box.hidden = !bad.length; box.textContent = '';
+    if (bad.length) {
+      e.preventDefault();
+      var p = document.createElement('p'), ul = document.createElement('ul');
+      p.textContent = bad.length === 1 ? 'One thing to fix before this can send:' : bad.length + ' things to fix before this can send:';
+      bad.forEach(function (x) { var li = document.createElement('li'), a = document.createElement('a'); a.href = '#' + x[0]; a.textContent = x[1]; a.onclick = function (ev) { ev.preventDefault(); document.getElementById(x[0]).focus(); }; li.appendChild(a); ul.appendChild(li); });
+      box.appendChild(p); box.appendChild(ul); box.focus();
+      return;
+    }
+    send.disabled = true; send.textContent = 'Sending…'; status.textContent = 'Sending your message.';
+  });
+  window.addEventListener('pageshow', function () { send.disabled = false; send.textContent = 'Send'; status.textContent = ''; });
+})();
+</script>
+{{ end }}

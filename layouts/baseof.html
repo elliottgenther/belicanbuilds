@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{- $title := .Params.seo_title -}}
+    {{- if not $title -}}{{- $title = cond .IsHome site.Title (printf "%s | %s" .Title site.Title) -}}{{- end -}}
+    {{- if eq .Kind "404" -}}{{- $title = printf "Page not found | %s" site.Title -}}{{- end }}
+    <title>{{ $title }}</title>
+    {{- $desc := .Params.seo_description | default .Description | default site.Params.description }}
+    <meta name="description" content="{{ $desc | plainify }}">
+    <meta name="author" content="{{ site.Params.author }}">
+    {{ if and hugo.IsProduction (ne .Kind "404") (not .Params.private) -}}
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{- else -}}
+    <meta name="robots" content="noindex">
+    {{- end }}
+    {{ partial "share-tags.html" (dict "page" . "title" $title "desc" $desc) }}
+    {{ partial "site-favicon.html" . }}
+    {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+    {{ partial "head-additions.html" . }}
+    {{ if ne .Kind "404" }}{{ partial "structured-data.html" . }}{{ end }}
+  </head>
+  <body>
+    <a class="bb-skip" href="#main">Skip to main content</a>
+    {{ partial "site-navigation.html" . }}
+    <main id="main" tabindex="-1">
+      {{ block "header" . }}{{ end }}
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "site-footer.html" . }}
+  </body>
+</html>

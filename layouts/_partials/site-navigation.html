@@ -1,9 +1,10 @@
-{{- /* Sticky top bar, shared by every page. Must sit directly inside <body>, or it stops sticking.
+{{- /* Sticky top bar, shared by every page. Must sit directly inside <body>, or it stops sticking (baseof.html places it).
        Wide screens: logo and links in a row. Narrow screens: a menu button opens a full-screen menu. */ -}}
 {{- $here := .RelPermalink -}}
 <header class="bb-top" id="top-bar">
   <nav class="bb-nav" aria-label="Main">
     <a class="bb-logo" href="{{ .Site.Home.RelPermalink }}"><img src="{{ "/images/brand/belican-horizontal-color.svg" | relURL }}" alt="Belican Builds home" width="1770" height="446"></a>
+    <a class="bb-button bb-nav-cta" href="{{ "/start-a-project/" | relURL }}">Start a project</a>
     <button class="bb-burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="bb-menu" id="site-menu">
       <ul>

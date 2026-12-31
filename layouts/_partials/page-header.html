@@ -1,10 +1,12 @@
 {{- /* Top of each project page: title beside the project's main photo. */ -}}
-{{ partials.Include "site-navigation.html" . }}
-<div class="bb-page-top">
-  <div class="bb-banner on-dark">
-    <div class="bb-home bb-project">
-      <div class="bb-banner-in"><h1>{{ .Title | compare.Default .Site.Title }}</h1>{{ with .Params.tagline }}<p>{{ . }}</p>{{ end }}</div>
-      {{ with .Params.featured_image }}<img src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
+<div class="bb-banner on-dark">
+  <div class="bb-home bb-project">
+    <div class="bb-banner-in">
+      <p class="bb-crumb"><a href="{{ "/projects/" | relURL }}">Projects</a></p>
+      <h1><span>{{ .Title }}</span></h1>
+      {{ with .Params.tagline }}<p>{{ . }}</p>{{ end }}
+      {{ with .Date }}<p class="bb-date"><time datetime="{{ .Format "2006-01" }}">{{ .Format "January 2006" }}</time></p>{{ end }}
     </div>
+    {{ with .Params.featured_image }}{{ partial "pic.html" (dict "src" . "alt" $.Title "sizes" "(min-width: 52em) 50vw, 100vw" "eager" true) }}{{ end }}
   </div>
 </div>

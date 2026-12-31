@@ -1,0 +1,20 @@
+{{- /* One made-to-order piece: photo beside a spec sheet.
+       {{< piece name="Drafting Table" photo="/images/..." alt="..." materials="..." size="..." changes="..." >}} description {{< /piece >}}
+       Add price="$000" when you have one; without it the price line says it is quoted. */ -}}
+<section class="bb-piece">
+  <div class="bb-piece-pic">{{ partial "pic.html" (dict "src" (.Get "photo") "alt" (.Get "alt") "sizes" "(min-width: 60em) 36rem, 100vw") }}</div>
+  <div class="bb-prose">
+    <h2 id="{{ urlize (.Get "name") }}">{{ .Get "name" }}</h2>
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+    <dl class="bb-spec">
+      <div><dt>Materials</dt><dd>{{ .Get "materials" }}</dd></div>
+      <div><dt>Finish</dt><dd>Oil-based satin polyurethane</dd></div>
+      {{ with .Get "size" }}<div><dt>Size</dt><dd>{{ . }}</dd></div>{{ end }}
+      <div><dt>Changes</dt><dd>{{ .Get "changes" }}</dd></div>
+      <div><dt>Lead time</dt><dd>Typically two to three weeks</dd></div>
+      <div><dt>Price</dt><dd>{{ .Get "price" | default "Quoted for each order" }}</dd></div>
+    </dl>
+    {{- $subject := replace (printf "Made to Order: %s" (.Get "name") | urlquery) "+" "%20" }}
+    <a class="bb-button" href="{{ printf "mailto:elliott@belicanbuilds.com?subject=%s" $subject | safeURL }}">{{ if .Get "price" }}Order one{{ else }}Ask for a quote{{ end }}<span class="bb-vh"> on the {{ .Get "name" }}</span></a>
+  </div>
+</section>

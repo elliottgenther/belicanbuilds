@@ -1,0 +1,17 @@
+{{- /* What shows when a page is shared. Matches the visible title and description. */ -}}
+{{- $p := .page -}}
+{{- $img := "" -}}
+{{- with $p.Params.images }}{{ $img = index . 0 }}{{ else }}{{ $img = $p.Params.featured_image | default "/images/share-belican-builds.jpg" }}{{ end -}}
+{{- if eq $img "/images/hero.jpg" }}{{ $img = "/images/share-belican-builds.jpg" }}{{ end -}}
+{{- $url := $img | absURL -}}
+{{- with resources.Get (strings.TrimPrefix "/" $img) -}}{{- $url = (.Filter images.AutoOrient (images.Process "fill 1200x630 center jpeg q80")).Permalink -}}{{- end }}
+<meta property="og:type" content="{{ cond (eq $p.Section "projects") "article" "website" }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ .title }}">
+<meta property="og:description" content="{{ .desc | plainify }}">
+<meta property="og:url" content="{{ $p.Permalink }}">
+<meta property="og:image" content="{{ $url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .title }}">
+<meta name="twitter:description" content="{{ .desc | plainify }}">
+<meta name="twitter:image" content="{{ $url }}">

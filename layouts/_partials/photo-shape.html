@@ -1,0 +1,5 @@
+{{- /* Returns "portrait" or "land" for a photo in assets/images/. */ -}}
+{{- $shape := "land" -}}{{- $path := strings.TrimPrefix "/" . -}}
+{{- $img := resources.Get $path -}}{{- if not $img -}}{{- $img = resources.Get (urls.PathUnescape $path) -}}{{- end -}}
+{{- with $img -}}{{- $p := .Filter images.AutoOrient (images.Process "resize 480x webp q58") -}}{{- if gt $p.Height $p.Width -}}{{- $shape = "portrait" -}}{{- end -}}{{- end -}}
+{{- return $shape -}}

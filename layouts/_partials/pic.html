@@ -1,0 +1,26 @@
+{{- /* One photo, in the sizes each screen needs.
+       Originals live in assets/images/ and are never sent to visitors; Hugo makes the smaller copies.
+       Call: partial "pic.html" (dict "src" "/images/x.jpeg" "alt" "..." "sizes" "100vw" "eager" true "class" "")
+       eager: true for the main photo at the top, "soon" for one just below it; leave out for the rest. */ -}}
+{{- $path := strings.TrimPrefix "/" .src -}}
+{{- $sizes := .sizes | default "(min-width: 60em) 44rem, 100vw" -}}
+{{- $img := resources.Get $path -}}
+{{- if not $img -}}{{- $img = resources.Get (urls.PathUnescape $path) -}}{{- end -}}
+{{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
+  {{- /* Phones store many photos sideways with a "turn me" note; AutoOrient applies it. */ -}}
+  {{- $w0 := $img.Width -}}{{- $h0 := $img.Height -}}
+  {{- $probe := $img.Filter images.AutoOrient (images.Process "resize 480x webp q58") -}}
+  {{- if gt $probe.Height $probe.Width -}}{{- if gt $w0 $h0 -}}{{- $w0 = $img.Height -}}{{- end -}}{{- end -}}
+  {{- $set := slice (printf "%s 480w" $probe.RelPermalink) -}}
+  {{- range slice 640 800 1200 1600 -}}
+    {{- if le . $w0 -}}
+      {{- $v := $img.Filter images.AutoOrient (images.Process (printf "resize %dx webp q%d" . (cond (le . 800) 58 64))) -}}
+      {{- $set = $set | append (printf "%s %dw" $v.RelPermalink .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fw := cond (ge $w0 1000) 1000 $w0 -}}
+  {{- $fb := $img.Filter images.AutoOrient (images.Process (printf "resize %dx jpeg q76" $fw)) -}}
+  <picture><source type="image/webp" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}"><img src="{{ $fb.RelPermalink }}" alt="{{ .alt }}" width="{{ $fb.Width }}" height="{{ $fb.Height }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if eq .eager "soon" }}{{ else if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async"></picture>
+{{- else -}}
+  <img src="{{ .src | relURL }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if not .eager }} loading="lazy"{{ end }}>
+{{- end -}}

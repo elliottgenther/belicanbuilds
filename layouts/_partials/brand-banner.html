@@ -1,23 +1,18 @@
-{{- /* Top of the home page and the main site pages.
-       Home: headline and button beside a photo of finished work.
-       Other pages: title and one line of text. */ -}}
-{{ partials.Include "site-navigation.html" . }}
-<div class="bb-page-top">
-  <div class="bb-banner on-dark">
-    {{ if .IsHome }}
-    <div class="bb-home">
-      <div class="bb-banner-in">
-        <h1>{{ range split (strings.TrimSuffix "." .Params.description) ". " }}<span>{{ . }}. </span>{{ end }}</h1>
-        <p>{{ site.Params.description }}</p>
-        <a class="bb-button bb-button-light" href="{{ "/start-a-project/" | relURL }}">Start a project</a>
-      </div>
-      <img src="{{ "/images/home-banner-vanity.jpg" | relURL }}" alt="Custom birch vanity cabinets with drawers on both sides of a wood-framed mirror" width="1400" height="1330">
-    </div>
-    {{ else }}
+{{- /* Top of the home page and the main site pages. */ -}}
+<div class="bb-banner on-dark">
+  {{ if .IsHome }}
+  <div class="bb-home">
     <div class="bb-banner-in">
-      <h1>{{ .Title | compare.Default .Site.Title }}</h1>
-      {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+      <h1>{{ range split (strings.TrimSuffix "." .Params.description) ". " }}<span>{{ . }}. </span>{{ end }}</h1>
+      <p>{{ site.Params.description }}</p>
+      <a class="bb-button bb-button-light" href="{{ "/start-a-project/" | relURL }}">Start a project</a>
     </div>
-    {{ end }}
+    {{ partial "pic.html" (dict "src" "/images/home-banner-vanity.jpg" "alt" "Custom birch vanity cabinets with drawers on both sides of a wood-framed mirror" "sizes" "50vw" "eager" true) }}
   </div>
+  {{ else }}
+  <div class="bb-banner-in">
+    <h1><span>{{ .Title }}</span></h1>
+    {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+  </div>
+  {{ end }}
 </div>

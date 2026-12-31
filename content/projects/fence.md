@@ -39,9 +39,9 @@ From the driveway I worked my way down the side of the house and toward the back
 
 ## After
 
-<video width="100%" controls style="margin: 1.5rem 0;">
+<video controls preload="none" poster="/videos/fence/big-fence-10.jpg" width="1280" height="720" aria-label="Video of the finished fence">
+  <source src="/videos/fence/big-fence-10.mp4" type="video/mp4">
   <source src="/videos/fence/big-fence-10.mov" type="video/quicktime">
-  Your browser does not support the video tag.
 </video>
 
 ## Details

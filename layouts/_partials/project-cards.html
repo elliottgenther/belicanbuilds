@@ -1,21 +1,11 @@
-{{- /* Project photo cards, shared by the home page and the Projects page.
-       Call with a list of pages. All photos are cropped to the same 4:3 shape. */ -}}
-<style>
-  .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
-  .project-card { display: block; color: var(--charcoal); text-decoration: none; }
-  .project-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--linen); transition: opacity .15s; }
-  .project-card:hover img, .project-card:focus img { opacity: .85; }
-  .project-card strong { display: block; margin-top: .75rem; font-family: var(--display); font-size: 1.3rem; font-weight: 400; color: var(--grounded); }
-  .project-card span { display: block; margin-top: .2rem; color: var(--muted); }
-  @media (max-width: 60em) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 34em) { .project-grid { grid-template-columns: 1fr; } }
-</style>
-<div class="project-grid">
+{{- /* Project photos in an uneven grid, shared by the home page and the Projects page. Call with a list of pages. */ -}}
+<ul class="bb-work">
   {{ range $i, $p := . }}
-    <a class="project-card" href="{{ $p.RelPermalink }}">
-      {{ with $p.Params.featured_image }}<img src="{{ . | relURL }}" alt="{{ $p.Title }}"{{ if ge $i 3 }} loading="lazy"{{ end }}>{{ end }}
-      <strong>{{ $p.Title }}</strong>
-      {{ with $p.Params.tagline }}<span>{{ . }}</span>{{ end }}
-    </a>
+  <li><a class="bb-card" href="{{ $p.RelPermalink }}">
+    {{ with $p.Params.featured_image }}<span class="bb-card-pic">{{ partial "pic.html" (dict "src" . "alt" "" "sizes" "(min-width: 60em) 42rem, (min-width: 34em) 50vw, 100vw" "eager" (cond (eq $i 0) "soon" "")) }}</span>{{ end }}
+    <span class="bb-card-line"></span>
+    <strong>{{ $p.Title }}</strong>
+    <span class="bb-card-meta">{{ with $p.Params.tagline }}<span>{{ . }}</span>{{ end }}<time datetime="{{ $p.Date.Format "2006-01" }}">{{ $p.Date.Format "Jan 2006" }}</time></span>
+  </a></li>
   {{ end }}
-</div>
+</ul>

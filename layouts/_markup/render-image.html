@@ -1,0 +1,2 @@
+{{- /* Photos written as ![alt](/images/...) in the content files. A title in quotes becomes a caption. */ -}}
+<figure class="bb-fig is-{{ partial "photo-shape.html" .Destination }}">{{ partial "pic.html" (dict "src" .Destination "alt" (.PlainText | default .Text) "sizes" "(min-width: 60em) 52rem, 100vw") }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>

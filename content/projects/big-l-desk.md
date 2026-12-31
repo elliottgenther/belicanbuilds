@@ -15,10 +15,7 @@ I had two things happening at my desk: a day job and music. They were fighting o
 
 ## Build
 
-<figure>
-  <img src="/images/projects/big-l-desk/big-l-desk-felix.jpeg" alt="Felix supervising the build" />
-  <figcaption><em>Felix is a half a bubble off plumb, but the desk isn't.</em></figcaption>
-</figure>
+![Felix supervising the build](/images/projects/big-l-desk/big-l-desk-felix.jpeg "Felix is a half a bubble off plumb, but the desk isn't.")
 
 ## After
 

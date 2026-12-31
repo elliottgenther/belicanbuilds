@@ -1,5 +1,7 @@
 ---
 title: "Belican Builds"
+seo_title: "Belican Builds | Custom Carpentry & Home Projects in Charleston"
+seo_description: "Craftsman-quality renovations and home improvements for the Lowcountry. Custom carpentry, kitchen and bath upgrades, decks and outdoor spaces."
 description: "Craft. Function. Home."
 featured_image: "/images/hero.jpg"
 images: ["/images/share-belican-builds.jpg"]

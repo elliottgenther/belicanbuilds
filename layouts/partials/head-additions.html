@@ -1,4 +1,5 @@
 <link rel="preload" href="{{ "/fonts/YoungSerif-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "/fonts/Barlow-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ with resources.Get "css/brand.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
 <meta name="theme-color" content="#f0efe2">
 <!-- Google tag (gtag.js) -->

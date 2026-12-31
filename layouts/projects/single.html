@@ -1,0 +1,9 @@
+{{ define "header" }}{{ partial "page-header.html" . }}{{ end }}
+{{ define "main" }}
+  <article class="bb-wrap bb-log">{{ partial "sections.html" (dict "content" .Content "numbered" true) }}</article>
+  {{ partial "closing.html" "Have something like this in mind?" }}
+  {{- $all := (where site.RegularPages "Section" "projects").ByDate.Reverse -}}
+  {{- $next := index $all 0 -}}
+  {{- range $i, $p := $all }}{{ if and (eq $p.RelPermalink $.RelPermalink) (lt (add $i 1) (len $all)) }}{{ $next = index $all (add $i 1) }}{{ end }}{{ end }}
+  <nav class="bb-wrap bb-next" aria-label="More projects"><a href="{{ $next.RelPermalink }}"><span>Next project</span> <strong>{{ $next.Title }}</strong></a><a href="{{ "/projects/" | relURL }}">All projects</a></nav>
+{{ end }}
