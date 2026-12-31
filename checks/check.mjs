@@ -55,14 +55,23 @@ for (const [width, height] of sizes) for (const r of routes) {
   await p.keyboard.press('Escape'); await p.waitForTimeout(400); if (await p.getAttribute('.bb-burger', 'aria-expanded') !== 'false') bad('keyboard', 'Escape does not close the menu');
   await c.close(); }
 
-// Contact form: errors are explained, and a second click cannot send twice.
-{ const c = await open({}); const p = await c.newPage(); let sent = 0; await c.route(base + '/never-sent', r => { sent++; return r.fulfill({ status: 204 }); }); await p.goto(base + '/contact/');
+// Contact form: errors are explained, one send only, thanks on the page, and nothing typed is lost if sending fails.
+for (const reply of [200, 403, 500, 'offline']) { const c = await open({ viewport: { width: 390, height: 800 } }); const p = await c.newPage(); const seen = [];
+  await c.route(base + '/never-sent', r => { const kind = r.request().resourceType(); seen.push(kind); return kind === 'document' ? r.fulfill({ status: 200, contentType: 'text/html', body: 'ordinary send' }) : reply === 'offline' ? r.abort() : r.fulfill({ status: reply, contentType: 'application/json', body: '{}' }); });
+  await p.goto(base + '/contact/');
   if (!(await p.getAttribute('#contact-form', 'action')).startsWith('https://formspree.io/f/')) bad('contact', 'form address changed');
   await p.evaluate(u => { document.getElementById('contact-form').action = u; }, base + '/never-sent'); // the real address is never used
-  await p.click('.bb-form button'); if (await p.locator('.bb-errors li').count() !== 3 || await p.evaluate(() => document.activeElement.id) !== 'form-errors') bad('contact', 'error list missing');
-  await p.fill('#name', 'Test'); await p.fill('#email', 'nope'); await p.fill('#message', 'Test'); await p.click('.bb-form button'); if (await p.locator('.bb-errors li').count() !== 1) bad('contact', 'bad email accepted');
-  await p.fill('#email', 'test@example.com'); await p.evaluate(() => { const f = document.getElementById('contact-form'); f.requestSubmit(); f.requestSubmit(); }); await p.waitForTimeout(400);
-  if (sent !== 1) bad('contact', `tried to send ${sent} times`); if (!await p.isDisabled('.bb-form button')) bad('contact', 'send button still active'); await c.close(); }
+  await p.click('#contact-form [type=submit]'); if (await p.locator('.bb-errors li').count() !== 3 || await p.evaluate(() => document.activeElement.id) !== 'form-errors') bad('contact', 'error list missing');
+  await p.fill('#name', 'Test'); await p.fill('#email', 'nope'); await p.fill('#message', 'Test'); await p.click('#contact-form [type=submit]'); if (await p.locator('.bb-errors li').count() !== 1) bad('contact', 'bad email accepted');
+  await p.fill('#email', 'test@example.com'); await p.evaluate(() => { const f = document.getElementById('contact-form'); f.requestSubmit(); f.requestSubmit(); }); await p.waitForTimeout(500);
+  if (seen.filter(k => k !== 'document').length !== 1) bad('contact', `${reply}: tried to send ${seen}`);
+  if (reply === 200) { if (!await p.locator('#form-sent').isVisible() || await p.locator('#contact-form').isVisible() || await p.evaluate(() => document.activeElement.id) !== 'sent-title') bad('contact', 'no thank-you message');
+    const box = await p.locator('#sent-title').boundingBox(); if (!box || box.y < 0 || box.y > 700) bad('contact', 'thank-you is off screen');
+    if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
+    await p.click('.bb-again'); if (!await p.locator('#contact-form').isVisible() || await p.inputValue('#message') !== '') bad('contact', 'form not cleared'); }
+  else if (reply === 403) { if (!seen.includes('document')) bad('contact', 'no ordinary send after a refusal'); }
+  else if (await p.inputValue('#message') !== 'Test' || !(await p.textContent('#form-status')).includes('still here')) bad('contact', `${reply}: message lost`);
+  await c.close(); }
 
 // Motion runs when allowed, is absent when the visitor asks for less, and nothing stays hidden without scripts.
 for (const reducedMotion of ['no-preference', 'reduce']) { const c = await open({ reducedMotion }); const p = await c.newPage(); await p.goto(base + '/projects/bathroom-vanity/');

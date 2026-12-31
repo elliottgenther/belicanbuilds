@@ -241,6 +241,12 @@ main:focus { outline: none; }
 .bb-form [aria-invalid] { border: 2px solid #9b2c1f; }
 .bb-err { margin: .4rem 0 0; color: #9b2c1f; font-weight: 500; }
 .bb-err:empty { display: none; }
+.bb-status { font-weight: 500; }
+.bb-sent { align-self: start; padding-top: 1.5rem; border-top: 3px solid var(--denim); }
+.bb-sent h2:focus { outline: none; }
+.bb-sent p { max-width: 34rem; margin: 0 0 1.5rem; }
+.bb-sent p a { color: var(--denim); }
+.bb-again { margin-left: 1rem; padding: .8rem 0; background: none; color: var(--denim); font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
 .bb-errors { padding: 1rem 1.25rem; border: 2px solid #9b2c1f; background: #fff; }
 .bb-errors p { margin: 0; font-weight: 700; }
 .bb-errors ul { margin: .5rem 0 0; padding-left: 1.2rem; }

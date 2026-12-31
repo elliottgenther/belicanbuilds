@@ -11,8 +11,14 @@
     <div><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
     <div><label for="message">Tell me about your project</label><textarea id="message" name="message" rows="6" required aria-describedby="message-e"></textarea><p class="bb-err" id="message-e"></p></div>
     <button class="bb-button" type="submit">Send</button>
-    <p id="form-status" role="status"></p>
+    <p class="bb-status" id="form-status" role="status"></p>
   </form>
+  <section class="bb-form bb-sent" id="form-sent" aria-labelledby="sent-title" hidden>
+    <h2 id="sent-title" tabindex="-1">Thanks. I got your message.</h2>
+    <p>I'll read it and get back to you. If it can't wait, call me at <a href="tel:8435132528">843-513-2528</a>.</p>
+    <a class="bb-button" href="{{ "/projects/" | relURL }}">See my projects</a>
+    <button class="bb-again" type="button">Send another message</button>
+  </section>
 </div>
 <script>
 (function () {
@@ -41,8 +47,21 @@
       return;
     }
     send.disabled = true; send.textContent = 'Sending…'; status.textContent = 'Sending your message.';
+    if (!window.fetch) return;
+    e.preventDefault();
+    // Send in the background and thank people here, instead of on Formspree's page.
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(function (r) {
+      if (r.ok) { form.reset(); ready(); form.hidden = true; sent.hidden = false; document.getElementById('sent-title').focus(); return; }
+      // Formspree turned down the background send (its robot check can do this), so send the ordinary way.
+      if (r.status < 500 && r.status !== 429) { form.submit(); return; }
+      failed();
+    }).catch(failed);
   });
-  window.addEventListener('pageshow', function () { send.disabled = false; send.textContent = 'Send'; status.textContent = ''; });
+  var sent = document.getElementById('form-sent');
+  function ready(text) { send.disabled = false; send.textContent = 'Send'; status.textContent = text || ''; }
+  function failed() { ready("That may not have gone through. What you wrote is still here. Try again, or call me at 843-513-2528."); }
+  sent.querySelector('button').addEventListener('click', function () { sent.hidden = true; form.hidden = false; document.getElementById('name').focus(); });
+  window.addEventListener('pageshow', function () { ready(); });
 })();
 </script>
 {{ end }}
