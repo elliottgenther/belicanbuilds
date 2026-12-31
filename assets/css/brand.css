@@ -55,9 +55,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--denim); outline
 @media (max-width: 52em) {
   .bb-banner-in, .bb-home .bb-banner-in { padding: 2.25rem 1.25rem; }
   .bb-banner h1 { font-size: 2.375rem; }
-  .bb-home { grid-template-columns: 1fr; }
-  .bb-home h1 { font-size: 3rem; }
-  .bb-home > img { min-height: 0; max-height: none; aspect-ratio: 4 / 3; }
+}
+/* Home: words and photo stay side by side at every width; the type scales down to fit. */
+@media (max-width: 52em) {
+  .bb-home:not(.bb-project) .bb-banner-in { padding: clamp(1.75rem, 6vw, 3.5rem) clamp(.75rem, 4vw, 2rem) clamp(1.75rem, 6vw, 3.5rem) clamp(1rem, 3vw, 1.25rem); }
+  .bb-home:not(.bb-project) h1 { font-size: clamp(1.5rem, 8.2vw, 4.25rem); }
+  .bb-home:not(.bb-project) p { font-size: clamp(1rem, 2.6vw, 1.25rem); line-height: 1.45; }
+  .bb-home:not(.bb-project) .bb-button { margin-top: 1.25rem; padding: .8rem clamp(.8rem, 3vw, 1.6rem); }
+  .bb-home:not(.bb-project) > img { min-height: 0; max-height: none; position: absolute; top: 0; right: 0; width: 50%; height: 100%; }
+  .bb-home:not(.bb-project) { position: relative; }
+  .bb-project { grid-template-columns: 1fr; }
+  .bb-project > img { min-height: 0; max-height: none; aspect-ratio: 4 / 3; }
 }
 /* Project pages: author and date on one short line */
 .bb-byline { display: flex; flex-wrap: wrap; color: var(--muted); }
