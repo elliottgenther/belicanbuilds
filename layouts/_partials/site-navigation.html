@@ -1,12 +1,48 @@
-{{- /* Top bar with the logo, shared by every page. */ -}}
+{{- /* Sticky top bar, shared by every page. Must sit directly inside <body>, or it stops sticking.
+       Wide screens: logo and links in a row. Narrow screens: a menu button opens a full-screen menu. */ -}}
 {{- $here := .RelPermalink -}}
-<nav class="bb-nav" aria-label="Main">
-  <div class="bb-nav-in">
+<header class="bb-top" id="top-bar">
+  <nav class="bb-nav" aria-label="Main">
     <a class="bb-logo" href="{{ .Site.Home.RelPermalink }}"><img src="{{ "/images/brand/belican-horizontal-color.svg" | relURL }}" alt="Belican Builds home" width="1770" height="446"></a>
-    <ul>
-      {{- range .Site.Menus.main }}
-      <li><a href="{{ .URL }}"{{ if hasPrefix $here .URL }} aria-current="{{ if eq $here .URL }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a></li>
-      {{- end }}
-    </ul>
-  </div>
-</nav>
+    <button class="bb-burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="bb-menu" id="site-menu">
+      <ul>
+        {{- range $i, $m := .Site.Menus.main }}
+        <li style="--i:{{ $i }}"><a href="{{ $m.URL }}"{{ if hasPrefix $here $m.URL }} aria-current="{{ if eq $here $m.URL }}page{{ else }}true{{ end }}"{{ end }}>{{ $m.Name }}</a></li>
+        {{- end }}
+      </ul>
+      <div class="bb-menu-more" style="--i:{{ len .Site.Menus.main }}">
+        <a class="bb-button bb-button-light" href="{{ "/start-a-project/" | relURL }}">Start a project</a>
+        <a class="bb-menu-phone" href="tel:8435132528">843-513-2528</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<noscript><style>.bb-burger{display:none!important}.bb-top{position:static!important}.bb-nav{height:auto!important;flex-wrap:wrap}.bb-menu{position:static!important;visibility:visible!important;clip-path:none!important;height:auto!important;width:100%}.bb-menu li,.bb-menu-more{opacity:1!important;transform:none!important}</style></noscript>
+<script>
+(function () {
+  var bar = document.getElementById('top-bar'), btn = bar.querySelector('.bb-burger'), root = document.documentElement;
+  var y = 0;
+  var wide = window.matchMedia('(min-width: 52em)');
+  function set(open, refocus) {
+    if (open === root.classList.contains('menu-open')) return;
+    if (open) y = window.scrollY;
+    bar.classList.add('bb-animate');
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    // Keep keyboard and screen reader users inside the open menu
+    Array.prototype.forEach.call(document.body.children, function (el) { if (el !== bar && el.tagName !== 'SCRIPT') el.inert = open; });
+    if (refocus) btn.focus({ preventScroll: true });
+    if (!open) window.scrollTo(0, y); // back to where the reader was
+  }
+  btn.addEventListener('click', function () { set(!root.classList.contains('menu-open')); });
+  bar.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('menu-open')) set(false, true); });
+  wide.addEventListener('change', function () { set(false); bar.classList.remove('bb-animate'); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); });
+  function scrolled() { bar.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', scrolled, { passive: true });
+  scrolled();
+})();
+</script>

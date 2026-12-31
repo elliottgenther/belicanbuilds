@@ -1,10 +1,10 @@
 {{- /* Top of each project page: title beside the project's main photo. */ -}}
-<header>
-  {{ partials.Include "site-navigation.html" . }}
+{{ partials.Include "site-navigation.html" . }}
+<div class="bb-page-top">
   <div class="bb-banner on-dark">
     <div class="bb-home bb-project">
       <div class="bb-banner-in"><h1>{{ .Title | compare.Default .Site.Title }}</h1>{{ with .Params.tagline }}<p>{{ . }}</p>{{ end }}</div>
       {{ with .Params.featured_image }}<img src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
     </div>
   </div>
-</header>
+</div>

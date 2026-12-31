@@ -1,8 +1,8 @@
 {{- /* Top of the home page and the main site pages.
        Home: headline and button beside a photo of finished work.
        Other pages: title and one line of text. */ -}}
-<header>
-  {{ partials.Include "site-navigation.html" . }}
+{{ partials.Include "site-navigation.html" . }}
+<div class="bb-page-top">
   <div class="bb-banner on-dark">
     {{ if .IsHome }}
     <div class="bb-home">
@@ -20,4 +20,4 @@
     </div>
     {{ end }}
   </div>
-</header>
+</div>
