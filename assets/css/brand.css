@@ -1,0 +1,80 @@
+/* Belican Builds look: colors, fonts and shared pieces. Loaded on every page after the theme's styles. */
+@font-face { font-family: "Young Serif"; src: url(/fonts/YoungSerif-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/fonts/Barlow-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/fonts/Barlow-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/fonts/Barlow-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --grounded: #615e50; --grounded-dark: #4c4a3f; --white-dove: #f0efe2; --linen: #e4e1d2;
+  --denim: #4a6275; --charcoal: #33362f; --muted: #55584e; --heather: #a9abab; --birch: #dcc6a0; --ochre: #d8913f;
+  --display: "Young Serif", Georgia, serif; --text: "Barlow", Arial, sans-serif;
+}
+body, .serif, .avenir, .helvetica { font-family: var(--text); }
+body, .bg-near-white { background-color: var(--white-dove); color: var(--charcoal); }
+.mid-gray, .nested-links { color: var(--charcoal); }
+main h1, main h2, main h3 { font-family: var(--display); font-weight: 400; line-height: 1.25; color: var(--grounded); }
+.nested-links a { color: var(--denim); text-decoration: underline; text-underline-offset: .15em; transition: none; }
+.nested-links a:hover, .nested-links a:focus { color: var(--charcoal); }
+main hr { border: 0; border-top: 1px solid var(--heather); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--denim); outline-offset: 3px; }
+.on-dark a:focus-visible { outline-color: var(--white-dove); }
+
+/* Buttons */
+.bb-button, .nested-links a.bb-button { display: inline-block; padding: .8rem 1.6rem; background: var(--grounded); color: var(--white-dove); font-weight: 700; text-decoration: none; border-radius: .25rem; }
+.bb-button:hover, .bb-button:focus, .nested-links a.bb-button:hover, .nested-links a.bb-button:focus { background: var(--grounded-dark); color: var(--white-dove); }
+.bb-button-light { background: var(--white-dove); color: var(--grounded); }
+.bb-button-light:hover, .bb-button-light:focus { background: var(--birch); color: var(--charcoal); }
+
+/* Top bar */
+.bb-nav { background: var(--white-dove); }
+.bb-nav-in { max-width: 76rem; margin: 0 auto; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.bb-logo { display: block; }
+.bb-logo img { display: block; width: 14rem; height: auto; }
+.bb-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.bb-nav li a { display: inline-block; padding: .65rem 0; color: var(--charcoal); font-size: 1.125rem; font-weight: 500; text-decoration: none; border-bottom: 3px solid transparent; }
+.bb-nav li a:hover { border-color: var(--heather); }
+.bb-nav li a[aria-current] { border-color: var(--denim); }
+@media (max-width: 60em) {
+  .bb-nav-in { flex-direction: column; justify-content: center; padding: 1rem 1rem .5rem; gap: .5rem; }
+  .bb-nav ul { justify-content: center; gap: 0 1.5rem; }
+  .bb-nav li a { font-size: 1.0625rem; }
+}
+
+@media (max-width: 30em) { .bb-nav ul { max-width: 18rem; } }
+
+/* Banner */
+.bb-banner { background: var(--grounded); color: var(--white-dove); }
+.bb-banner-in { max-width: 76rem; margin: 0 auto; padding: 2.75rem 1.25rem; }
+.bb-banner h1 { font-family: var(--display); font-weight: 400; font-size: 3rem; line-height: 1.1; margin: 0; text-wrap: balance; }
+.bb-banner p { font-size: 1.25rem; line-height: 1.5; margin: .75rem 0 0; max-width: 34rem; text-wrap: pretty; }
+.bb-banner .bb-button { margin-top: 1.75rem; }
+.bb-home { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+.bb-home .bb-banner-in { max-width: none; margin: 0; padding: 4.5rem 3rem 4.5rem max(1.25rem, calc((100vw - 76rem) / 2 + 1.25rem)); align-self: center; }
+.bb-home h1 { font-size: 4.25rem; line-height: 1.05; }
+.bb-home h1 span { display: block; }
+.bb-home > img { display: block; width: 100%; height: 100%; min-height: 28rem; max-height: 36rem; object-fit: cover; }
+.bb-art { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; max-width: 76rem; margin: 0 auto; }
+.bb-art .bb-banner-in { margin: 0; align-self: center; }
+.bb-art img { display: block; width: 17rem; height: auto; margin: 1.5rem 1.25rem 0 0; }
+@media (max-width: 52em) {
+  .bb-banner-in, .bb-home .bb-banner-in { padding: 2.25rem 1.25rem; }
+  .bb-banner h1 { font-size: 2.375rem; }
+  .bb-home { grid-template-columns: 1fr; }
+  .bb-home h1 { font-size: 3rem; }
+  .bb-home > img { min-height: 0; max-height: none; aspect-ratio: 4 / 3; }
+  .bb-art { display: block; }
+  .bb-art .bb-banner-in { padding-bottom: 0; }
+  .bb-art img { margin: 1.5rem auto 0; width: 15rem; }
+}
+/* Project pages: author and date on one short line */
+.bb-byline { display: flex; flex-wrap: wrap; color: var(--muted); }
+.bb-byline p, .bb-byline time { margin: 0 1rem 0 0; font-size: 1rem; letter-spacing: 0; }
+.bb-project h1 { font-size: 3.5rem; }
+@media (max-width: 52em) { .bb-project h1 { font-size: 2.375rem; } }
+main > article.center > h1 { padding: 0 1.25rem; }
+
+/* Footer */
+.bb-footer { background: var(--grounded); color: var(--white-dove); }
+.bb-footer-in { max-width: 76rem; margin: 0 auto; padding: 2.5rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+.bb-footer img { display: block; width: 12rem; height: auto; }
+.bb-footer p { margin: 0; line-height: 1.7; }
+.bb-footer a { color: var(--white-dove); text-underline-offset: .15em; }

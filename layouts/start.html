@@ -3,39 +3,39 @@
 {{ define "main" }}
 {{- $live := and .Params.form_action .Params.turnstile_sitekey (not .Params.practice) -}}
 <style>
-  .sp { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 0; color: #333; line-height: 1.5; }
-  .sp h2 { font-weight: 300; font-size: 1.75rem; margin: 0 0 .5rem; outline: none; }
+  .sp { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 0; color: #33362f; line-height: 1.5; }
+  .sp h2 { font-weight: 400; font-size: 1.75rem; margin: 0 0 .5rem; outline: none; }
   .sp fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .sp .f { margin-top: 1.5rem; }
   .sp .f > label, .sp legend { display: block; font-weight: bold; margin-bottom: .5rem; padding: 0; }
-  .sp .opt { font-weight: normal; color: #595959; }
-  .sp input[type=text], .sp input[type=email], .sp input[type=tel], .sp input[type=date], .sp select, .sp textarea { width: 100%; box-sizing: border-box; padding: .75rem; font: inherit; font-size: 1rem; color: #111; background: #fff; border: 1px solid #8a8a8a; border-radius: .25rem; min-height: 3rem; }
-  .sp :focus-visible { outline: 3px solid #2b7a8c; outline-offset: 2px; }
+  .sp .opt { font-weight: normal; color: #55584e; }
+  .sp input[type=text], .sp input[type=email], .sp input[type=tel], .sp input[type=date], .sp select, .sp textarea { width: 100%; box-sizing: border-box; padding: .75rem; font: inherit; font-size: 1rem; color: #111; background: #fff; border: 1px solid #7c7e76; border-radius: .25rem; min-height: 3rem; }
+  .sp :focus-visible { outline: 3px solid #4a6275; outline-offset: 2px; }
   .sp h2:focus-visible { outline: none; }
-  .sp .hint { font-size: .9rem; color: #595959; margin: .4rem 0 0; }
+  .sp .hint { font-size: .9rem; color: #55584e; margin: .4rem 0 0; }
   .sp .err { color: #a32020; font-size: .95rem; margin: .4rem 0 0; }
   .sp .err:empty { display: none; }
   .sp .types { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-  .sp .types label { display: flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .5rem .75rem; border: 1px solid #8a8a8a; border-radius: .25rem; cursor: pointer; box-sizing: border-box; }
+  .sp .types label { display: flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .5rem .75rem; border: 1px solid #7c7e76; border-radius: .25rem; cursor: pointer; box-sizing: border-box; }
   .sp .types label:last-child { grid-column: 1 / -1; }
-  .sp .types label:has(:checked) { background: #14343d; border-color: #14343d; color: #fff; }
-  .sp .types input { accent-color: #2b7a8c; margin: 0; flex: none; }
+  .sp .types label:has(:checked) { background: #615e50; border-color: #615e50; color: #fff; }
+  .sp .types input { accent-color: #4a6275; margin: 0; flex: none; }
   .sp .nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
-  .sp button { font: inherit; font-size: 1rem; min-height: 3rem; padding: .75rem 1.6rem; border-radius: .25rem; cursor: pointer; background: #111; color: #fff; border: 1px solid #111; }
-  .sp button:hover { background: #444; }
-  .sp button.quiet { background: #fff; color: #111; }
-  .sp button.quiet:hover { background: #eee; }
-  .sp .prog { color: #595959; font-size: .95rem; margin: 0 0 .25rem; }
+  .sp button { font: inherit; font-size: 1rem; min-height: 3rem; padding: .75rem 1.6rem; border-radius: .25rem; cursor: pointer; background: #615e50; color: #f0efe2; font-weight: 700; border: 1px solid #615e50; }
+  .sp button:hover { background: #4c4a3f; }
+  .sp button.quiet { background: transparent; color: #615e50; }
+  .sp button.quiet:hover { background: #e4e1d2; }
+  .sp .prog { color: #55584e; font-size: .95rem; margin: 0 0 .25rem; }
   .sp .practice { background: #fdf3d7; border: 1px solid #d9b94f; border-radius: .25rem; padding: .75rem 1rem; margin: 0 0 1.5rem; color: #4d3b00; }
   .sp .pics { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
   .sp .pics li { font-size: .8rem; }
-  .sp .pics img, .sp .pics .ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .25rem; background: #e6eaeb; }
+  .sp .pics img, .sp .pics .ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .25rem; background: #e4e1d2; }
   .sp .pics span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: .25rem 0; }
   .sp .pics button { width: 100%; min-height: 2.75rem; padding: .25rem; font-size: .9rem; }
-  .sp .pick { display: block; text-align: center; border: 1px dashed #8a8a8a; border-radius: .25rem; padding: 1.25rem; cursor: pointer; }
+  .sp .pick { display: block; text-align: center; border: 1px dashed #7c7e76; border-radius: .25rem; padding: 1.25rem; cursor: pointer; }
   .sp input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .sp .pickwrap { position: relative; }
-  .sp input[type=file]:focus-visible + .pick { outline: 3px solid #2b7a8c; outline-offset: 2px; }
+  .sp input[type=file]:focus-visible + .pick { outline: 3px solid #4a6275; outline-offset: 2px; }
   .sp .trap { position: absolute; left: -9999px; }
   .sp [hidden] { display: none !important; }
 </style>

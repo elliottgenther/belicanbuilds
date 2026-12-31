@@ -1,18 +1,6 @@
-<style>
-  header.cover {
-    background-position: center 30% !important;
-    background-size: 150% !important;
-  }
-</style>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    var header = document.querySelector('header.cover');
-    if (header) {
-      header.style.backgroundPosition = 'center 30%';
-      header.style.backgroundSize = '150%';
-    }
-  });
-</script>
+<link rel="preload" href="{{ "/fonts/YoungSerif-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "css/brand.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+<meta name="theme-color" content="#f0efe2">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5C2DDDXWQ"></script>
 <script>

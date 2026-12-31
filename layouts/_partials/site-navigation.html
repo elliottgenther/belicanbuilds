@@ -1,0 +1,12 @@
+{{- /* Top bar with the logo, shared by every page. */ -}}
+{{- $here := .RelPermalink -}}
+<nav class="bb-nav" aria-label="Main">
+  <div class="bb-nav-in">
+    <a class="bb-logo" href="{{ .Site.Home.RelPermalink }}"><img src="{{ "/images/brand/belican-horizontal-color.svg" | relURL }}" alt="Belican Builds home" width="1770" height="446"></a>
+    <ul>
+      {{- range .Site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if hasPrefix $here .URL }} aria-current="{{ if eq $here .URL }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+</nav>

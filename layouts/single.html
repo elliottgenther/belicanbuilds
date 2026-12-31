@@ -15,10 +15,7 @@
 
   <article class="{{ $post_class }} flex-l {{ if $needs_aside }}mw8{{ else }}mw7{{ end }} center ph3 flex-wrap justify-between">
     {{ if eq .Section "projects" }}
-    <header class="mt4 w-100">
-      <aside class="instapaper_ignoref b helvetica tracked ttu">
-{{ if .Params.tagline }}{{ .Params.tagline }}{{ else }}{{ .CurrentSection.Title }}{{ end }}
-      </aside>
+    <header class="mt4 w-100 bb-byline">
       {{- partials.IncludeCached "social/share.html" . . -}}
       {{ with .Params.author | compare.Default .Site.Params.author }}
       <p class="tracked">
@@ -111,7 +108,7 @@
   {{ if eq .Section "projects" }}
   <aside class="tc ph3 mt5 mid-gray">
     <p class="f4 lh-copy mt0 mb3">Have something like this in mind?</p>
-    <a class="dib white no-underline br2" style="background:#14343d; padding:.8rem 1.6rem" href="{{ "/start-a-project/" | relURL }}">Start a project</a>
+    <a class="bb-button" href="{{ "/start-a-project/" | relURL }}">Start a project</a>
   </aside>
   {{ end }}
 {{ end }}

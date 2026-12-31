@@ -1,6 +1,7 @@
 ---
 title: "About"
 description: "The story behind Belican Builds."
+pelican_banner: true
 featured_image: "/images/hero.jpg"
 images: ["/images/Elliott-Dome.jpg"]
 ---
