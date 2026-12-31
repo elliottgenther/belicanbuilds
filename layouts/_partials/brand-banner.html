@@ -1,6 +1,6 @@
 {{- /* Top of the home page and the main site pages.
        Home: headline and button beside a photo of finished work.
-       A page with "pelican_banner: true" shows the pelican painting beside its title. */ -}}
+       Other pages: title and one line of text. */ -}}
 <header>
   {{ partials.Include "site-navigation.html" . }}
   <div class="bb-banner on-dark">
@@ -14,12 +14,9 @@
       <img src="{{ "/images/home-banner-vanity.jpg" | relURL }}" alt="Custom birch vanity cabinets with drawers on both sides of a wood-framed mirror" width="1400" height="1330">
     </div>
     {{ else }}
-    <div{{ if .Params.pelican_banner }} class="bb-art"{{ end }}>
-      <div class="bb-banner-in">
-        <h1>{{ .Title | compare.Default .Site.Title }}</h1>
-        {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
-      </div>
-      {{ if .Params.pelican_banner }}<img src="{{ "/images/pelican.webp" | relURL }}" alt="Painting of a brown pelican on a piling" width="605" height="445">{{ end }}
+    <div class="bb-banner-in">
+      <h1>{{ .Title | compare.Default .Site.Title }}</h1>
+      {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
     </div>
     {{ end }}
   </div>

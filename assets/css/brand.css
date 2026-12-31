@@ -52,18 +52,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--denim); outline
 .bb-home h1 { font-size: 4.25rem; line-height: 1.05; }
 .bb-home h1 span { display: block; }
 .bb-home > img { display: block; width: 100%; height: 100%; min-height: 28rem; max-height: 36rem; object-fit: cover; }
-.bb-art { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; max-width: 76rem; margin: 0 auto; }
-.bb-art .bb-banner-in { margin: 0; align-self: center; }
-.bb-art img { display: block; width: 17rem; height: auto; margin: 1.5rem 1.25rem 0 0; }
 @media (max-width: 52em) {
   .bb-banner-in, .bb-home .bb-banner-in { padding: 2.25rem 1.25rem; }
   .bb-banner h1 { font-size: 2.375rem; }
   .bb-home { grid-template-columns: 1fr; }
   .bb-home h1 { font-size: 3rem; }
   .bb-home > img { min-height: 0; max-height: none; aspect-ratio: 4 / 3; }
-  .bb-art { display: block; }
-  .bb-art .bb-banner-in { padding-bottom: 0; }
-  .bb-art img { margin: 1.5rem auto 0; width: 15rem; }
 }
 /* Project pages: author and date on one short line */
 .bb-byline { display: flex; flex-wrap: wrap; color: var(--muted); }
