@@ -11,6 +11,10 @@
   --grounded: #615e50; --grounded-dark: #4c4a3f; --white-dove: #f0efe2; --linen: #e4e1d2;
   --denim: #4a6275; --charcoal: #33362f; --muted: #55584e; --heather: #a9abab; --birch: #dcc6a0; --ochre: #d8913f;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  /* Headline on page load: time per line, and the gap between lines */
+  --fold-time: 1.5s;
+  --fold-gap: .3s;
+  --ease-slow: cubic-bezier(.35, 0, .15, 1);
   --display: "Young Serif", "Young Serif fallback", Georgia, serif; --text: "Barlow", "Barlow fallback", Arial, sans-serif;
 }
 body, .serif, .avenir, .helvetica { font-family: var(--text); }
@@ -286,13 +290,13 @@ main:has(.bb-lost) + .bb-footer { margin-top: 0; border-top: 1px solid rgba(240,
 @media (prefers-reduced-motion: no-preference) {
   /* Headlines fold open, like a rule */
   .bb-banner h1 { perspective: 40rem; }
-  .bb-banner h1 span { transform-origin: 0 0; animation: bb-fold .64s var(--ease) backwards; }
-  .bb-banner h1 span:nth-child(2) { animation-delay: .12s; }
-  .bb-banner h1 span:nth-child(3) { animation-delay: .24s; }
-  @keyframes bb-fold { from { opacity: 0; transform: rotateX(-80deg); } }
+  .bb-banner h1 span { transform-origin: 0 0; animation: bb-fold var(--fold-time) var(--ease-slow) backwards; }
+  .bb-banner h1 span:nth-child(2) { animation-delay: var(--fold-gap); }
+  .bb-banner h1 span:nth-child(3) { animation-delay: calc(var(--fold-gap) * 2); }
+  @keyframes bb-fold { from { opacity: 0; transform: rotateX(-60deg); } }
   /* The seal gets pressed onto the page once, when it comes into view */
-  .bb-stamp.is-pressed { animation: bb-stamp .26s ease-in; }
-  @keyframes bb-stamp { from { opacity: 0; transform: scale(1.5) rotate(-10deg); } 75% { opacity: 1; transform: scale(.95) rotate(0); } }
+  .bb-stamp.is-pressed { animation: bb-stamp .8s var(--ease-slow); }
+  @keyframes bb-stamp { from { opacity: 0; transform: scale(1.25) rotate(-8deg); } }
   @supports (animation-timeline: view()) {
     /* Pencil lines draw across as they arrive */
     .bb-card-line::before, .bb-entry::before { animation: bb-line linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
